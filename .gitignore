@@ -1,0 +1,96 @@
+# .NET build and test output
+**/bin/
+**/obj/
+**/TestResults/
+*.coverage
+*.coveragexml
+*.trx
+
+# Visual Studio and JetBrains local state
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.idea/
+*.sln.iml
+
+# Visual Studio Code local caches; shared workspace files can remain tracked.
+.vscode/.history/
+.vscode/.cache/
+.vscode/*.log
+
+# Node.js and Angular generated files
+**/node_modules/
+**/.angular/cache/
+frontend/dist/
+frontend/out-tsc/
+backend/artifacts/
+frontend/artifacts/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test coverage and Playwright output
+**/coverage/
+**/playwright-report/
+**/test-results/
+**/blob-report/
+**/playwright/.cache/
+**/.playwright/
+
+# Local environment values and secret-bearing local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+secrets.local.json
+credentials.json
+credentials.local.json
+.secrets/
+
+# Certificates and private keys
+*.pfx
+*.p12
+*.key
+*.p8
+*.jks
+*.keystore
+*.pem
+*.cer
+*.crt
+
+# Local database files and data directories
+*.db
+*.sqlite
+*.sqlite3
+backend/.local-db/
+**/mongo-data/
+
+# Local deployment metadata and infrastructure state
+.vercel/
+.render/
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Operating system files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.directory
+
+# Editor, patch, and temporary files
+*.swp
+*.swo
+*.tmp
+*.temp
+*.bak
+*.orig
+*~
+

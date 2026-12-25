@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MakeMyMarriage.Api/MakeMyMarriage.Api.csproj" />
+    <Project Path="src/MakeMyMarriage.Application/MakeMyMarriage.Application.csproj" />
+    <Project Path="src/MakeMyMarriage.Domain/MakeMyMarriage.Domain.csproj" />
+    <Project Path="src/MakeMyMarriage.Infrastructure/MakeMyMarriage.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MakeMyMarriage.Application.Tests/MakeMyMarriage.Application.Tests.csproj" />
+    <Project Path="tests/MakeMyMarriage.Domain.Tests/MakeMyMarriage.Domain.Tests.csproj" />
+    <Project Path="tests/MakeMyMarriage.IntegrationTests/MakeMyMarriage.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

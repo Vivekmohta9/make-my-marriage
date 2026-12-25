@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="en" class><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your wedding journey (Mobile) — Make My Marriage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#5F3BDC',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6DEFF',
+        'light-on-primary-container': '#1D0061',
+        'light-secondary': '#615499',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4EEFF',
+        'light-on-secondary-container': '#322568',
+        'light-tertiary': '#8D4A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE3',
+        'light-on-tertiary-container': '#4D2600',
+        'light-hero-surface': '#F4EEFF',
+        'light-on-hero-surface': '#1D0061',
+        'light-success': '#15803D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FD',
+        'light-on-background': '#1C1A24',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#ECE6F3',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1FF',
+        'light-surface-container': '#F1EBF9',
+        'light-surface-container-high': '#ECE6F3',
+        'light-surface-container-highest': '#E6E0EE',
+        'light-on-surface': '#1C1A24',
+        'light-surface-variant': '#E6DFF4',
+        'light-on-surface-variant': '#484555',
+        'light-outline': '#797586',
+        'light-outline-variant': '#DED8E9',
+        'light-inverse-surface': '#312F39',
+        'light-inverse-on-surface': '#F4EEFC',
+        'light-inverse-primary': '#CABEFF',
+        'dark-primary': '#CABEFF',
+        'dark-on-primary': '#320099',
+        'dark-primary-container': '#491AC6',
+        'dark-on-primary-container': '#E6DEFF',
+        'dark-secondary': '#CABEFF',
+        'dark-on-secondary': '#322568',
+        'dark-secondary-container': '#322568',
+        'dark-on-secondary-container': '#E6DEFF',
+        'dark-tertiary': '#FFB77E',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#6E3900',
+        'dark-on-tertiary-container': '#FFDCC3',
+        'dark-hero-surface': '#251F3D',
+        'dark-on-hero-surface': '#F4EEFF',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#13111A',
+        'dark-on-background': '#E6E0EE',
+        'dark-surface': '#1B1824',
+        'dark-surface-dim': '#13111A',
+        'dark-surface-bright': '#3A3842',
+        'dark-surface-container-lowest': '#13111A',
+        'dark-surface-container-low': '#1B1824',
+        'dark-surface-container': '#221F2D',
+        'dark-surface-container-high': '#2B2738',
+        'dark-surface-container-highest': '#363245',
+        'dark-on-surface': '#E6E0EE',
+        'dark-surface-variant': '#363245',
+        'dark-on-surface-variant': '#CAC4D7',
+        'dark-outline': '#938EA1',
+        'dark-outline-variant': '#363245',
+        'dark-inverse-surface': '#E6E0EE',
+        'dark-inverse-on-surface': '#1C1A24',
+        'dark-inverse-primary': '#5F3BDC',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'gutter-2xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+        'editorial': ['"Playfair Display"', 'Georgia', 'serif'],
+      },
+      fontSize: {
+        'editorial-display': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'editorial-display-mobile': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid #5F3BDC; outline-offset: 2px; }
+    html.dark :focus-visible { outline-color: #CABEFF; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Compact Mobile Brand Header -->
+  <header class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+    <div class="px-gutter-lg h-14 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" onclick="toggleMobileSidebar()" aria-label="Open navigation sidebar" aria-controls="mobile-sidebar" aria-expanded="false" id="mobile-sidebar-btn" class="inline-flex items-center justify-center w-11 h-11 -ml-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+        <a href="#dashboard" class="flex items-center gap-gutter-sm min-h-[44px]">
+          <span class="w-8 h-8 rounded bg-light-primary flex items-center justify-center text-light-on-primary" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="12" r="5"></circle><circle cx="14.5" cy="12" r="5"></circle></svg>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Make My Marriage</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-11 h-11 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span></button>
+        <button type="button" aria-label="Profile menu" class="inline-flex items-center justify-center w-11 h-11 rounded"><span class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md">AK</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Over Sidebar Drawer -->
+  <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 z-40 bg-light-on-surface/30" hidden></div>
+  <aside id="mobile-sidebar" aria-label="Sidebar navigation" class="fixed inset-y-0 left-0 z-50 w-64 border-r border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col justify-between shadow-xl" hidden>
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Make My Marriage</span>
+        <button type="button" onclick="toggleMobileSidebar(false)" aria-label="Close navigation sidebar" class="inline-flex items-center justify-center w-11 h-11 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="px-gutter-md pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Planning</span>
+        <a href="#dashboard" aria-current="page" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span><span>Dashboard</span></a>
+        <a href="#events" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">celebration</span><span>Events</span></a>
+        <a href="#tasks" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">task_alt</span><span>Tasks</span></a>
+        <a href="#guests" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span><span>Guests</span></a>
+        <a href="#expenses" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span><span>Expenses</span></a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="px-gutter-md pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Management</span>
+        <a href="#vendors" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span><span>Vendors</span></a>
+        <a href="#organizers" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span><span>Organizers</span></a>
+        <a href="#invitations" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span><span>Invitations</span></a>
+      </div>
+    </div>
+    <a href="#settings" class="flex items-center gap-gutter-md min-h-[44px] px-gutter-md rounded border-t border-light-outline-variant pt-gutter-md text-light-on-surface-variant font-label text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span><span>Settings</span></a>
+  </aside>
+
+  <main class="px-gutter-lg pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+    <!-- Page Heading & Touch-Friendly Quick Add -->
+    <section class="flex flex-col gap-gutter-md">
+      <div>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Your wedding journey</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Here&#39;s how your wedding plans are coming together.</p>
+      </div>
+      <button type="button" class="w-full min-h-[44px] inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg">Quick Add</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+      </button>
+    </section>
+
+    <!-- Wedding Countdown -->
+    <section aria-label="Wedding countdown" class="rounded-lg border border-light-outline-variant bg-light-hero-surface p-gutter-lg flex flex-col gap-gutter-xs">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Aarav &amp; Ananya</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-hero-surface tabular-nums">14 February 2027</span>
+      </div>
+      <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-hero-surface tabular-nums">45 days to go</p>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Your forever begins soon.</p>
+    </section>
+
+    <!-- 2-Column Compact KPI Grid -->
+    <section aria-label="Key wedding metrics" class="grid grid-cols-2 gap-gutter-md items-stretch">
+      <a href="#expenses" class="h-full rounded-lg border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col justify-between gap-gutter-sm min-h-[96px]">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Budget</span>
+        <div><p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">₹12.4L</p><p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary tabular-nums">62% of ₹20L</p></div>
+      </a>
+      <a href="#guests" class="h-full rounded-lg border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col justify-between gap-gutter-sm min-h-[96px]">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Guests</span>
+        <div><p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">280 / 350</p><p data-design-text-token="body-sm" class="font-body text-body-sm text-light-success tabular-nums">80% confirmed</p></div>
+      </a>
+      <a href="#tasks" class="h-full rounded-lg border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col justify-between gap-gutter-sm min-h-[96px]">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Tasks</span>
+        <div><p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">34 / 50</p><p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary tabular-nums">68% complete</p></div>
+      </a>
+      <a href="#events" class="h-full rounded-lg border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col justify-between gap-gutter-sm min-h-[96px]">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Events</span>
+        <div><p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">6 active</p><p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">5 upcoming</p></div>
+      </a>
+    </section>
+
+    <!-- Priority Tasks (Prioritized high on mobile for overdue attention) -->
+    <article class="rounded-lg border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Priority tasks</h2>
+        <a href="#tasks" class="min-h-[44px] inline-flex items-center font-label text-label-md text-light-primary"><span data-design-text-token="label-md">View All Tasks</span></a>
+      </header>
+      <ul class="divide-y divide-light-outline-variant">
+        <li class="py-gutter-sm flex items-start justify-between gap-gutter-sm">
+          <label class="flex items-start gap-gutter-sm min-h-[44px] py-1"><input type="checkbox" class="mt-1 w-5 h-5 rounded border-light-outline text-light-primary"><div><p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Finalize wedding photographer</p><p data-design-text-token="body-sm" class="font-body text-body-sm text-light-error tabular-nums">Overdue · 22 Dec · Rohan</p></div></label>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm shrink-0">High</span>
+        </li>
+        <li class="py-gutter-sm flex items-start justify-between gap-gutter-sm">
+          <label class="flex items-start gap-gutter-sm min-h-[44px] py-1"><input type="checkbox" class="mt-1 w-5 h-5 rounded border-light-outline text-light-primary"><div><p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Confirm catering menu</p><p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Due 05 Jan · Priya</p></div></label>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm shrink-0">High</span>
+        </li>
+        <li class="py-gutter-sm flex items-start justify-between gap-gutter-sm">
+          <label class="flex items-start gap-gutter-sm min-h-[44px] py-1"><input type="checkbox" class="mt-1 w-5 h-5 rounded border-light-outline text-light-primary"><div><p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Review guest list</p><p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Due 10 Jan · Aarav</p></div></label>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">Medium</span>
+        </li>
+      </ul>
+    </article>
+
+    <!-- Upcoming Ceremonies -->
+    <article class="rounded-lg border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Upcoming events</h2>
+        <a href="#events" class="min-h-[44px] inline-flex items-center font-label text-label-md text-light-primary"><span data-design-text-token="label-md">View All Events</span></a>
+      </header>
+      <ul class="divide-y divide-light-outline-variant">
+        <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm"><div><p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Mehendi</p><p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12 Feb, 11:00 AM · Lawn Pavilion</p></div><span class="px-gutter-sm py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Confirmed</span></li>
+        <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm"><div><p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sangeet</p><p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12 Feb, 7:00 PM · Grand Ballroom</p></div><span class="px-gutter-sm py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Confirmed</span></li>
+        <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm"><div><p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Wedding</p><p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">14 Feb, 6:00 PM · Royal Mandap</p></div><span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Scheduled</span></li>
+      </ul>
+    </article>
+
+    <!-- Budget & Outstanding Payments -->
+    <article class="rounded-lg border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Budget &amp; payments</h2>
+        <a href="#expenses" class="min-h-[44px] inline-flex items-center font-label text-label-md text-light-primary"><span data-design-text-token="label-md">View Expenses</span></a>
+      </header>
+      <div class="h-3 w-full rounded-full overflow-hidden flex bg-light-surface-container-high"><div style="width:40%" class="bg-light-primary"></div><div style="width:22%" class="bg-light-secondary-container"></div></div>
+      <div class="flex flex-col gap-gutter-xs text-light-on-surface-variant">
+        <div class="flex justify-between"><span class="font-body text-body-sm">Net paid (40%)</span><span class="font-title text-title-md text-light-on-surface tabular-nums">₹8,00,000</span></div>
+        <div class="flex justify-between"><span class="font-body text-body-sm">Outstanding (22%)</span><span class="font-title text-title-md text-light-error tabular-nums">₹4,40,000</span></div>
+      </div>
+    </article>
+
+    <!-- Guest RSVP -->
+    <article class="rounded-lg border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Guest RSVP</h2>
+        <a href="#guests" class="min-h-[44px] inline-flex items-center font-label text-label-md text-light-primary"><span data-design-text-token="label-md">Manage Guests</span></a>
+      </header>
+      <div class="h-2.5 w-full rounded-full overflow-hidden flex bg-light-surface-container-high"><div style="width:80%" class="bg-light-success"></div><div style="width:14.3%" class="bg-light-warning"></div><div style="width:5.7%" class="bg-light-error"></div></div>
+      <div class="grid grid-cols-3 gap-gutter-sm text-center">
+        <div class="p-gutter-sm rounded bg-light-success-container/50"><span class="block font-title text-title-md text-light-on-success-container tabular-nums">280</span><span class="font-label text-label-sm text-light-on-success-container">Confirmed</span></div>
+        <div class="p-gutter-sm rounded bg-light-warning-container/50"><span class="block font-title text-title-md text-light-on-warning-container tabular-nums">50</span><span class="font-label text-label-sm text-light-on-warning-container">Pending</span></div>
+        <div class="p-gutter-sm rounded bg-light-error-container/50"><span class="block font-title text-title-md text-light-on-error-container tabular-nums">20</span><span class="font-label text-label-sm text-light-on-error-container">Declined</span></div>
+      </div>
+    </article>
+
+    <!-- Digital Invitation -->
+    <article class="rounded-lg border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Digital invitation</h2>
+        <span class="px-gutter-sm py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Published</span>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <a href="#edit" class="min-h-[44px] inline-flex items-center justify-center rounded border border-light-outline-variant font-label text-label-md text-light-on-surface">Edit Invitation</a>
+        <button type="button" class="min-h-[44px] inline-flex items-center justify-center rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md">Copy Link</button>
+      </div>
+    </article>
+  </main>
+
+  <!-- Mobile Bottom Navigation with Safe Area Spacing -->
+  <nav aria-label="Mobile bottom navigation" class="fixed bottom-0 inset-x-0 z-40 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface pb-[env(safe-area-inset-bottom)]">
+    <div class="grid grid-cols-5 h-16">
+      <a href="#dashboard" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-light-primary dark:text-dark-primary min-h-[44px]">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="#events" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant min-h-[44px]">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">celebration</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Events</span>
+      </a>
+      <a href="#tasks" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant min-h-[44px]">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">task_alt</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Tasks</span>
+      </a>
+      <a href="#guests" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant min-h-[44px]">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Guests</span>
+      </a>
+      <button type="button" onclick="toggleMobileSidebar()" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant min-h-[44px]">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">More</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    function toggleMobileSidebar(force) {
+      var drawer = document.getElementById('mobile-sidebar');
+      var backdrop = document.getElementById('mobile-sidebar-backdrop');
+      var btn = document.getElementById('mobile-sidebar-btn');
+      var open = typeof force === 'boolean' ? force : drawer.hasAttribute('hidden');
+      if (open) {
+        drawer.removeAttribute('hidden');
+        backdrop.removeAttribute('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+      } else {
+        drawer.setAttribute('hidden', '');
+        backdrop.setAttribute('hidden', '');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+  </script>
+
+
+</body></html>
