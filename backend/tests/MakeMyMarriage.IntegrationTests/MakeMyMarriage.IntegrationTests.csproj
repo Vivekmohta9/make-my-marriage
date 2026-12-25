@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\MakeMyMarriage.Api\MakeMyMarriage.Api.csproj" />
+    <ProjectReference Include="..\..\src\MakeMyMarriage.Infrastructure\MakeMyMarriage.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

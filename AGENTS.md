@@ -113,7 +113,7 @@ Do not introduce microservices, Kubernetes, extra databases, Redis, message brok
 
 ## 14. Build and validation commands
 
-All seven backend projects have been scaffolded in `backend/MakeMyMarriage.slnx`, and the solution targets .NET 10. The SDK baseline is pinned in the root `global.json`. The following commands have been executed from the repository root; restore and build succeeded:
+All seven backend projects are scaffolded in `backend/MakeMyMarriage.slnx`, targeting .NET 10. The SDK baseline is pinned in the root `global.json`. Infrastructure provides typed MongoDB configuration and DI registration; startup validates configuration syntax and required values without opening a database connection. The following commands have been executed from the repository root and succeeded:
 
 ```powershell
 dotnet restore backend/MakeMyMarriage.slnx
@@ -121,4 +121,4 @@ dotnet build backend/MakeMyMarriage.slnx --no-restore
 dotnet test backend/MakeMyMarriage.slnx --no-build
 ```
 
-The test execution infrastructure is present, but meaningful automated tests are pending; the scaffold currently has no test cases. Angular and Playwright commands remain pending until the frontend and end-to-end test projects are scaffolded. Report test discovery and execution accurately, and do not claim tests passed when none were executed.
+The MongoDB configuration/DI suite has 21 passing test cases. Domain and Application test projects currently have no test cases. These checks do not verify live MongoDB connectivity. Angular and Playwright commands remain pending until the frontend and end-to-end test projects are scaffolded. Report test discovery and execution accurately, and do not claim tests passed when none were executed.

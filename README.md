@@ -89,9 +89,29 @@ The planned application follows the Modern Lavender design system and uses respo
 
 ## 8. Development environment
 
-Planned prerequisites include Git, the .NET 10 SDK, a Node.js version compatible with Angular 22 and its selected package manager, and a supported browser. MongoDB replica-set access will be needed for integration testing. The architecture describes a possible local MongoDB replica set using Docker Compose; local setup has not been configured.
+Prerequisites for the backend foundation are Git and the .NET 10 SDK version selected by `global.json`. Frontend work will also require a Node.js version compatible with Angular 22, its selected package manager, and a supported browser. Docker and MongoDB are not configured; MongoDB replica-set access will be needed for later database integration tests.
 
-Local development instructions are pending backend and frontend scaffolding. No installation steps, commands or configuration values are documented yet because they have not been implemented and verified.
+### MongoDB configuration
+
+The API reads `MongoDB:ConnectionString` and `MongoDB:DatabaseName`. The checked-in `appsettings.json` contains an empty connection string and the non-sensitive database name `make_my_marriage`. Configuration can be overridden with `MongoDB__ConnectionString` and `MongoDB__DatabaseName` environment variables. The API project already contains a `UserSecretsId`; do not run `dotnet user-secrets init` again. Store a local connection string outside Git:
+
+```powershell
+dotnet user-secrets set "MongoDB:ConnectionString" "<your-local-or-Atlas-connection-string>" --project backend/src/MakeMyMarriage.Api/MakeMyMarriage.Api.csproj
+```
+
+MongoDB configuration is required before the API can start. The checked-in empty connection string must be overridden through User Secrets or `MongoDB__ConnectionString`; the API fails startup when required configuration is missing or invalid. Do not put credentials in `appsettings.json`, Angular configuration, source files or shared command history. Validation parses configuration only and does not establish a live database connection. Live MongoDB connectivity has not been verified.
+
+### Backend validation
+
+Run these commands from the repository root:
+
+```powershell
+dotnet restore backend/MakeMyMarriage.slnx
+dotnet build backend/MakeMyMarriage.slnx --no-restore
+dotnet test backend/MakeMyMarriage.slnx --no-build
+```
+
+The current test suite includes MongoDB configuration and dependency-injection checks and does not require a MongoDB server. Docker-based local replica-set setup and MongoDB Atlas configuration remain pending. Angular and Playwright commands remain pending until their projects are scaffolded.
 
 ## 9. Deployment strategy
 
@@ -99,4 +119,4 @@ Deployment is planned and is not currently operational. The target test architec
 
 ## 10. Current project status
 
-Repository preparation is complete. The approved architecture documents and Stitch references are present, and the monorepo directory structure is ready. Backend and frontend application scaffolding, implementation, local development setup, CI and deployment are pending.
+Repository preparation and all seven backend projects are complete. The backend now has its MongoDB configuration and dependency-injection foundation, with automated configuration tests. Application features, live MongoDB setup/connectivity, frontend scaffolding, CI and deployment remain pending.
