@@ -97,6 +97,24 @@ The root `compose.yaml` starts a pinned MongoDB 8.0 single-node replica set for 
 
 Named-volume persistence was verified across an actual `docker compose restart mongodb`: a synthetic document was read back unchanged using a new .NET MongoClient after the service returned healthy and `rs0` was PRIMARY. The uniquely named temporary database was then dropped; no named volume was deleted.
 
+### Backend API foundation
+
+The API exposes `GET /api/v1/health/live` and `GET /api/v1/health/ready`. Liveness does not query MongoDB. Readiness performs a bounded, read-only ping and checks that the server is a writable replica-set primary. It returns only `{"status":"healthy"}` or `{"status":"unavailable"}` and uses HTTP 503 when MongoDB is unavailable or not ready.
+
+API errors use RFC Problem Details with a stable `code` and a `traceId`; request responses also return the matching `X-Request-Id`. Model validation uses a consistent `errors` dictionary. Unexpected errors return a generic 500 response. Request logs record method, endpoint template, status, duration and trace ID; they do not log request bodies, query strings, credentials or exception messages.
+
+MongoDB serialization conventions are scoped to Infrastructure persistence document types: ObjectId IDs retain BSON ObjectId representation, element names are camelCase, enums are strings, and DateTime values use UTC BSON dates. The transaction executor uses snapshot reads and majority-acknowledged writes and propagates cancellation.
+
+### Explicit MongoDB migrations
+
+Migrations do not run during API startup. After confirming the effective `MongoDB:ConnectionString` and `MongoDB:DatabaseName` target, run the explicit command from the repository root:
+
+```powershell
+dotnet run --project backend/src/MakeMyMarriage.Api/MakeMyMarriage.Api.csproj -- --migrate
+```
+
+This command currently bootstraps only the validated `schemaMigrations` and `schemaMigrationLocks` metadata collections; no business migrations are registered yet. Migration IDs use a unique, nonzero six-digit zero-padded ordinal followed by a lowercase name (for example, `000001_create_events`), and each migration provides a stable SHA-256 checksum. Runs acquire a MongoDB lease, apply migrations in ordinal order, and record each checksum only after its idempotent, cancellation-aware operations complete. A 60-second lock lease renews every 15 seconds using MongoDB server time; loss or failure to renew cancels the run. Failed migrations remain unrecorded and may be retried after partial work is made safe by idempotent migration operations. Do not point this command at a development or hosted database without explicit authorization.
+
 ```powershell
 docker compose config
 docker compose up -d
@@ -130,7 +148,7 @@ For a port conflict, inspect the listener with `Get-NetTCPConnection -State List
 
 ### Backend validation
 
-Run normal tests from the repository root; they do not require Docker. The configuration/DI tests pass, and opt-in live MongoDB tests are reported as skipped unless explicitly enabled:
+Run the default tests from the repository root; they do not require Docker or external services. Opt-in live MongoDB tests are reported as skipped unless explicitly enabled:
 
 ```powershell
 dotnet restore backend/MakeMyMarriage.slnx
@@ -147,7 +165,7 @@ dotnet test backend/MakeMyMarriage.slnx --no-build --filter "FullyQualifiedName~
 Remove-Item Env:MMM_LIVE_MONGODB_ENABLED, Env:MMM_LIVE_MONGODB_CONNECTION_STRING
 ```
 
-Docker-based local testing and MongoDB Atlas are separate environments. Live connectivity is verified only when the opt-in test results succeed. Angular and Playwright commands remain pending until their projects are scaffolded.
+Docker-based local testing and MongoDB Atlas are separate environments. Live tests restrict connections to the local loopback endpoint and use uniquely named disposable databases. Angular and Playwright commands remain pending until their projects are scaffolded.
 
 ## 9. Deployment strategy
 
@@ -155,4 +173,4 @@ Deployment is planned and is not currently operational. The target test architec
 
 ## 10. Current project status
 
-Repository preparation, all seven backend projects, and the local MongoDB Compose foundation are complete. Application features, MongoDB Atlas setup, frontend scaffolding, CI and deployment remain pending.
+Repository preparation, all seven backend projects, local MongoDB setup, and the backend API technical foundation are complete. No business API endpoints, authentication, business persistence schema or migrations are implemented. MongoDB Atlas setup, frontend scaffolding, CI and deployment remain pending.

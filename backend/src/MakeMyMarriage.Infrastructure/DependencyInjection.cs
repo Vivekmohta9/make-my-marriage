@@ -1,5 +1,6 @@
 using System.Text;
 using MakeMyMarriage.Infrastructure.Persistence.MongoDB;
+using MakeMyMarriage.Infrastructure.Persistence.MongoDB.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -16,6 +17,8 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
+        MongoPersistenceConventions.Register();
+
         services
             .AddOptions<MongoDbSettings>()
             .Bind(configuration.GetSection(MongoDbSettings.SectionName))
@@ -46,6 +49,14 @@ public static class DependencyInjection
                 .GetRequiredService<IMongoClient>()
                 .GetDatabase(settings.DatabaseName);
         });
+
+        services.AddSingleton<MongoDbReadinessHealthCheck>();
+        services.AddSingleton<MakeMyMarriage.Application.Health.IMongoReadinessProbe>(
+            serviceProvider => serviceProvider.GetRequiredService<MongoDbReadinessHealthCheck>());
+        services.AddSingleton<IMongoMigrationHistoryStore, MongoMigrationHistoryStore>();
+        services.AddSingleton<IMongoMigrationLockProvider, MongoMigrationLockProvider>();
+        services.AddSingleton<IMongoMigrationRunner, MongoMigrationRunner>();
+        services.AddSingleton<MongoTransactionExecutor>();
 
         return services;
     }

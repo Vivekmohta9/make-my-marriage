@@ -71,6 +71,7 @@ EVENT_ATTENDANCE, PAYMENT_ENTRY and SELECTED_EVENT are embedded logical entities
 | auditLogs | Append-only important change metadata | NFR-04/05 |
 | commandReceipts | Durable idempotency receipts for retried commands | NFR-04 |
 | schemaMigrations | Applied migration versions and checksums | NFR-06 |
+| schemaMigrationLocks | Single leased lock for cross-process migration serialization | NFR-06 |
 
 No separate dashboard, budget, payment, RSVP, roles or gallery collections in P0. Separate payment/attendance collections are future options if embedded histories or independent reporting load grow.
 
@@ -304,6 +305,18 @@ Log important state changes: archiving, cancellations, corrections, deleted task
 
 Receipt unique on (weddingId, actorId, scope, idempotencyKey). Repeat identical command returns recorded outcome; different fingerprint with reused key rejected. Store minimal result reference, not response body/secrets. If referenced record later deleted, acknowledge prior operation, do not recreate. Retain receipts for wedding lifecycle (no automatic TTL that could re-enable stale payments). Initial wedding setup is independently protected by unique ownerId and idempotent retrieval.
 
+### 5.13 schemaMigrationLocks
+
+One global lock document serializes explicit migration commands across API processes:
+
+| Field | Type | Requirement |
+| --- | --- | --- |
+| _id | string | R, fixed `global-schema-migration-lease` |
+| ownerToken | string | R, unique random token for the current runner |
+| leaseExpiresAt | date | R, UTC lease expiration |
+
+Use a strict BSON validator. Acquire or renew the lease atomically by matching the fixed `_id` and an expired lease; evaluate expiry and calculate the 60-second lease using MongoDB server time (`$$NOW`) so process clock skew cannot permit early takeover. Release only when both `_id` and ownerToken match. Renew every 15 seconds. If renewal fails or ownership is lost, cancel the migration run; migration implementations must observe cancellation and be idempotent. A crashed process leaves a lease that can be acquired after server-side expiry. This collection is operational coordination only; it does not record successful migrations.
+
 ## 6. Example BSON documents (Extended JSON)
 
 Synthetic values, no real PII. Examples show key fields; required common metadata is represented by the guest example and applied to all root documents.
@@ -400,6 +413,7 @@ Use the automatic _id indexes and the following baseline compound indexes. Ascen
 | auditLogs | weddingId, occurredAt descending, _id | History and retention |
 | commandReceipts | weddingId, actorId, scope, idempotencyKey | Unique |
 | schemaMigrations | _id | Automatic unique |
+| schemaMigrationLocks | _id | Automatic unique, one global lock document |
 
 Verify actual query plans with explain: add indexes only when justified. Use stable _id tie-breaker and paginate lists (25/50). Use $elemMatch for event+response filters, and unwind only attendance/payment records needed. Guest record count must not be counted after unwinding multiple events. A unique multikey index does not guarantee uniqueness of repeated eventId in the same document; enforce with conditional atomic update + validation.
 
@@ -439,6 +453,8 @@ Example validator fragment for expenses (illustrative subset to extend at implem
 | User password/reset/link | Identity concurrency stamp; credential/session revocation and minimal audit; separate from wedding fence |
 
 Dashboard/expense summaries use consistent read snapshots across relevant documents (no simultaneous operations on one session). Recheck version on stale writes; never overwrite data silently. Delete only when allowed, explicitly confirmed and reference checks pass. Avoid heavy global locks or unbounded history arrays. Database transactions do not move real money.
+
+Migration execution is a separate, explicit command, not API startup work. Migration IDs use a six-digit zero-padded ordinal followed by a lowercase name (for example, `000001_create_events`). Acquire the global schemaMigrationLocks lease, ensure strict metadata collection validators, then apply migrations in ordinal identifier order. Each migration is idempotent and cancellation-aware. Compare its SHA-256 checksum with any recorded schemaMigrations row; stop on mismatch. Insert the `_id`, `checksum`, and UTC `appliedAt` row only after migration operations finish. On failure, leave no success row, release the lease when possible, and allow a safe retry. Migration DDL is not assumed to be transactional; migrations must tolerate partial prior completion. No destructive migration runs automatically.
 
 ## 9. Derived metrics and acceptance examples
 
@@ -490,7 +506,7 @@ Wedding countdown = difference in local calendar days; past date display Complet
 
 - Use MongoDB TLS, restricted network access, least-privilege application role scoped to database, separate migration/backup/admin credentials, secrets server-side only. Restrict audit collection writes to append; no exposed database endpoints in Angular.
 - Public invitation query explicitly projects permitted names/date/message, current selected non-cancelled event names/date/time/venue/address/HTTPS directions and authorized cover; exclude guest info, finances, private notes and owner identifiers. No public binaries directly accessible. Owner-only CSV/export and erasure workflow. Delete wedding data, images, receipts and wedding-linked audit only via authorized maintenance process; verify no orphan references and document backup retention/deletion. Keep owner account unless explicitly requested.
-- Database migrations numbered, checksum recorded, idempotent; bootstrap collections, validators and indexes before API serves traffic. Use additive/backward-compatible updates, scan and backfill before tightening constraints, test old/new readers and rollback against backup. Do not run unreviewed destructive migrations in startup.
+- Database migrations are numbered, checksum-recorded and idempotent; bootstrap collections, validators and indexes before API serves traffic. Run them only through the explicit migration command. Use additive/backward-compatible updates, scan and backfill before tightening constraints, test old/new readers and rollback against backup. Do not run unreviewed destructive migrations at startup.
 - Track storage including indexes and image bytes; alert owner approaching M0 limit, avoid galleries or unbounded data; monitor query latency and scan patterns.
 - Use encrypted manual database dumps, no writes during consistent test backup, restore to isolated database and validate counts, invitation image and ledger reconciliation. Restore secrets/token key through secure configuration separately. Production requires automated daily backup and verified PRD recovery targets (24 h max loss, restore within 4 h), not guaranteed on M0.
 
