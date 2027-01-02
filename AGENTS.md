@@ -21,10 +21,10 @@ Treat these as approved development baselines. Use the PRD for product behavior,
 
 - `backend/src/MakeMyMarriage.Api/`, `MakeMyMarriage.Application/`, `MakeMyMarriage.Domain/`, `MakeMyMarriage.Infrastructure/` — HTTP composition, use cases, domain rules and external adapters.
 - `backend/tests/MakeMyMarriage.Domain.Tests/`, `MakeMyMarriage.Application.Tests/`, `MakeMyMarriage.IntegrationTests/` — isolated domain/application tests and integration coverage.
-- `frontend/` — Angular application.
+- `frontend/` — Angular application; `src/app/core/` holds API/theme/preferences, `features/` holds lazy feature screens, `layouts/` separates auth/setup/private/public shells, and `shared/` holds reusable presentation pieces.
 - `docs/` — approved product and engineering baselines.
 - `ui-ux/` — preserved Stitch exports and design references.
-- `.github/workflows/` — future GitHub Actions workflows.
+- `.github/workflows/` — GitHub Actions CI; deployment workflows remain future work.
 
 Keep work in the existing boundaries. Add folders or projects only when required by approved architecture or implementation needs.
 
@@ -33,8 +33,8 @@ Keep work in the existing boundaries. Add folders or projects only when required
 - Backend: .NET 10 LTS, ASP.NET Core Web API, C# and the official MongoDB .NET Driver.
 - Frontend: Angular 22, TypeScript, Angular Material and SCSS; Angular Signals and RxJS.
 - Database: MongoDB Atlas M0 for the planned hosted test environment; MongoDB is accessed only by the backend.
-- Tests: xUnit for .NET, the Angular project’s unit-test runner, integration tests against a MongoDB replica set, and Playwright for end-to-end tests.
-- Planned hosting: Angular SPA on Vercel Hobby, ASP.NET Core API on Render Free, MongoDB Atlas, same-origin API forwarding, and gated GitHub Actions CI/CD.
+- Tests: xUnit for .NET, Vitest through Angular’s unit-test builder, integration tests against a MongoDB replica set, and Playwright for planned end-to-end tests.
+- Planned hosting: Angular SPA on Vercel Hobby, ASP.NET Core API on Render Free, MongoDB Atlas, same-origin API forwarding, existing GitHub Actions CI, and future gated deployment workflows.
 
 Pin supported SDK/runtime/package versions. Verify Angular 22’s Node.js and TypeScript compatibility, the MongoDB driver/runtime pairing, and hosting support together; do not assume a version combination without checking it in the relevant build/CI work.
 
@@ -124,4 +124,14 @@ dotnet build backend/MakeMyMarriage.slnx --no-restore
 dotnet test backend/MakeMyMarriage.slnx --no-build
 ```
 
-The latest full default test run passed 46 tests and skipped 12 opt-in live MongoDB tests. The latest live run passed 12 tests, covering driver connectivity, primary status, CRUD, transaction commit/abort, the readiness probe, transaction-executor commit/rollback, strict validation of an existing metadata collection, migration serialization, lease expiry/reacquisition, renewal, and owner-scoped release. Migration unit tests cover retry after partial work, checksum mismatch, duplicate ordinals, and lease-loss cancellation. Tests use uniquely named disposable databases and drop only those databases. Named-volume persistence was verified across an actual `docker compose restart mongodb` by reading back a synthetic document with a new .NET MongoClient; the exact temporary database was dropped afterward. HTTP smoke checks verified live/readiness success, readiness HTTP 503 with MongoDB unavailable, development OpenAPI, and a 404 Problem Details response with matching `X-Request-Id` and `traceId`. Domain and Application test projects currently have no test cases. Angular and Playwright commands remain pending until the frontend and end-to-end test projects are scaffolded. Report test discovery and execution accurately, and do not claim tests passed when none were executed.
+The latest default backend run passed 46 tests and skipped 12 opt-in live MongoDB tests. The latest live run passed 12 tests, covering connectivity, primary status, CRUD, transactions, readiness, migration history and leases. Migration unit tests cover retry after partial work, checksum mismatch, duplicate ordinals, and lease-loss cancellation. Tests use uniquely named disposable databases and drop only those databases. Named-volume persistence was verified across an actual `docker compose restart mongodb`. API HTTP smoke checks have verified health endpoints and safe Problem Details behavior. Domain and Application test projects currently have no test cases.
+
+The Angular application is scaffolded with Angular 22 and Node.js 22.22.3 as pinned by `frontend/.nvmrc`. Start its development server from `frontend/` with `npm start`. These validation commands have been executed successfully from that directory:
+
+```powershell
+npm ci
+npm test
+npm run build
+```
+
+The current Angular run passed 18 unit tests. Production builds replace the route module, excluding the development planning preview routes and components from the output. The GitHub Actions workflow runs backend restore/build/tests and frontend install/tests/production build; it has not yet been verified by a GitHub-hosted run. The Angular proxy uses the documented local API port, but browser-to-API connectivity has not been verified in this development environment. Playwright commands remain pending until end-to-end test scaffolding is approved and added. Report test discovery and execution accurately, and do not claim checks passed unless they were executed.

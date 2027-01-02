@@ -22,6 +22,7 @@
 
 # Node.js and Angular generated files
 **/node_modules/
+/.tools/
 **/.angular/cache/
 frontend/dist/
 frontend/out-tsc/

@@ -1,0 +1,72 @@
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (primary: mat.$violet-palette, tertiary: mat.$orange-palette),
+    typography: Inter,
+    density: 0,
+  ));
+}
+
+:root {
+  color-scheme: light;
+  --mmm-primary: #5f3bdc;
+  --mmm-on-primary: #ffffff;
+  --mmm-primary-container: #e6deff;
+  --mmm-on-primary-container: #1d0061;
+  --mmm-secondary: #615499;
+  --mmm-secondary-container: #f4eeff;
+  --mmm-on-secondary-container: #322568;
+  --mmm-success: #15803d;
+  --mmm-warning: #b45309;
+  --mmm-error: #ba1a1a;
+  --mmm-background: #faf8fd;
+  --mmm-on-background: #1c1a24;
+  --mmm-surface: #ffffff;
+  --mmm-surface-container: #f1ebf9;
+  --mmm-on-surface: #1c1a24;
+  --mmm-on-surface-variant: #484555;
+  --mmm-outline: #797586;
+  --mmm-outline-variant: #ded8e9;
+  --mmm-hero-surface: #f4eeff;
+  --mmm-on-hero-surface: #1d0061;
+  --mat-sys-primary: var(--mmm-primary);
+  --mat-sys-on-primary: var(--mmm-on-primary);
+  --mat-sys-primary-container: var(--mmm-primary-container);
+  --mat-sys-on-primary-container: var(--mmm-on-primary-container);
+  --mat-sys-surface: var(--mmm-surface);
+  --mat-sys-on-surface: var(--mmm-on-surface);
+  --mat-sys-outline: var(--mmm-outline);
+  --mat-sys-outline-variant: var(--mmm-outline-variant);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --mmm-primary: #cabeff;
+  --mmm-on-primary: #320099;
+  --mmm-primary-container: #491ac6;
+  --mmm-on-primary-container: #e6deff;
+  --mmm-secondary: #cabeff;
+  --mmm-secondary-container: #322568;
+  --mmm-on-secondary-container: #e6deff;
+  --mmm-success: #4ade80;
+  --mmm-warning: #fbbf24;
+  --mmm-error: #ffb4ab;
+  --mmm-background: #13111a;
+  --mmm-on-background: #e6e0ee;
+  --mmm-surface: #1b1824;
+  --mmm-surface-container: #221f2d;
+  --mmm-on-surface: #e6e0ee;
+  --mmm-on-surface-variant: #cac4d7;
+  --mmm-outline: #938ea1;
+  --mmm-outline-variant: #363245;
+  --mmm-hero-surface: #251f3d;
+  --mmm-on-hero-surface: #f4eeff;
+}
+
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{min-width:320px;background:var(--mmm-background);color:var(--mmm-on-background);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.5;overflow-x:clip}
+button,a,input{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex='-1']:focus-visible{outline:3px solid var(--mmm-primary);outline-offset:2px}

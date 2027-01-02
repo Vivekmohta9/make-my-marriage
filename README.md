@@ -25,7 +25,7 @@ The following features are planned for the MVP; they are not implemented yet:
 - Angular Material and SCSS
 - MongoDB
 - xUnit and Playwright, with Angular unit and backend integration tests
-- GitHub Actions for planned CI/CD
+- GitHub Actions CI; deployment workflows remain planned
 
 ## 4. Architecture
 
@@ -45,23 +45,30 @@ Dependencies point inward: Domain is independent, Application depends on Domain,
 ```text
 make-my-marriage/
 ├── .github/
-│   └── workflows/                         # Empty; future CI/CD workflows
+│   └── workflows/
+│       └── ci.yml                         # Backend and frontend CI checks
 ├── backend/
 │   ├── src/
-│   │   ├── MakeMyMarriage.Api/            # Empty; backend project pending
-│   │   ├── MakeMyMarriage.Application/    # Empty; backend project pending
-│   │   ├── MakeMyMarriage.Domain/         # Empty; backend project pending
-│   │   └── MakeMyMarriage.Infrastructure/ # Empty; backend project pending
+│   │   ├── MakeMyMarriage.Api/            # HTTP composition and health endpoints
+│   │   ├── MakeMyMarriage.Application/    # Application layer foundation
+│   │   ├── MakeMyMarriage.Domain/         # Domain layer foundation
+│   │   └── MakeMyMarriage.Infrastructure/ # MongoDB foundation and migrations
 │   └── tests/
-│       ├── MakeMyMarriage.Domain.Tests/        # Empty
-│       ├── MakeMyMarriage.Application.Tests/   # Empty
-│       └── MakeMyMarriage.IntegrationTests/    # Empty
+│       ├── MakeMyMarriage.Domain.Tests/
+│       ├── MakeMyMarriage.Application.Tests/
+│       └── MakeMyMarriage.IntegrationTests/
 ├── docs/
 │   ├── Make_My_Marriage_API_Design.md
 │   ├── Make_My_Marriage_Database_Design.md
 │   ├── Make_My_Marriage_SDD.md
 │   └── Wedding_Planner_MVP_PRD.md
-├── frontend/                               # Empty; Angular app pending
+├── frontend/
+│   ├── src/app/core/                       # API, theme and UI preferences
+│   ├── src/app/features/                   # Dashboard and planned feature previews
+│   ├── src/app/layouts/                    # Auth, setup, private and public shells
+│   ├── src/app/shared/                     # Reusable UI and display pipes
+│   ├── package.json
+│   └── package-lock.json
 ├── ui-ux/
 │   └── stitch_make_my_marriage_dashboard/
 │       └── stitch_make_my_marriage_dashboard/
@@ -85,11 +92,31 @@ make-my-marriage/
 
 ## 7. UI/UX design
 
-The planned application follows the Modern Lavender design system and uses responsive layouts. The private desktop workspace uses hybrid navigation with a top header and a collapsible left sidebar; narrow layouts use mobile navigation. Light, Dark and System theme preferences are planned. Google Stitch exports are visual references; their prototype interactions do not independently define product requirements.
+The frontend foundation follows the Modern Lavender design system with responsive layouts. The private preview uses hybrid navigation with a top header and collapsible sidebar on desktop, and a drawer with bottom navigation at narrow widths. Light, Dark and System themes are available. Google Stitch exports are visual references; their prototype interactions do not independently define product requirements. Feature screens remain previews and do not implement the planned wedding workflows.
 
 ## 8. Development environment
 
-Prerequisites for backend development are Git, the .NET 10 SDK selected by `global.json`, and Docker Desktop running Linux containers through WSL2. Frontend work also requires a Node.js version compatible with Angular 22, its selected package manager, and a supported browser.
+Prerequisites are Git and the .NET 10 SDK selected by `global.json`. Local MongoDB development uses Docker Desktop with Linux containers through WSL2. Frontend development uses Node.js 22.22.3 (pinned in `frontend/.nvmrc`), npm 10.9.3 or later, and a supported browser. Angular 22 preview routes are enabled only in the development environment. Production builds replace the route module and exclude the private preview routes and components from the output.
+
+### Frontend foundation
+
+The Angular 22 application is scaffolded with strict TypeScript, standalone components, lazy-loaded routes, Angular Material and SCSS. It includes separate auth, setup, private-planning and public-invitation layouts, theme and sidebar preferences, shared display components, Problem Details handling, and a client for the backend live/readiness endpoints. Login, setup, invitation content and planning features are placeholders; no authentication or business API calls are implemented. The preview uses neutral empty-state copy rather than invented wedding data.
+
+From `frontend/`, start the development server with:
+
+```powershell
+npm start
+```
+
+These frontend validation commands have been executed successfully:
+
+```powershell
+npm ci
+npm test
+npm run build
+```
+
+The Angular unit suite currently has 18 passing tests. Playwright end-to-end tests are pending. npm reported zero vulnerabilities; one transitive `dts-resolver` deprecation notice remains in the dependency tree. The Angular proxy targets the API's documented local HTTP port; live browser-to-API connectivity has not been verified in this development environment.
 
 ### Local MongoDB replica set
 
@@ -165,7 +192,7 @@ dotnet test backend/MakeMyMarriage.slnx --no-build --filter "FullyQualifiedName~
 Remove-Item Env:MMM_LIVE_MONGODB_ENABLED, Env:MMM_LIVE_MONGODB_CONNECTION_STRING
 ```
 
-Docker-based local testing and MongoDB Atlas are separate environments. Live tests restrict connections to the local loopback endpoint and use uniquely named disposable databases. Angular and Playwright commands remain pending until their projects are scaffolded.
+Docker-based local testing and MongoDB Atlas are separate environments. Live tests restrict connections to the local loopback endpoint and use uniquely named disposable databases. The frontend test and production build commands are listed above; Playwright end-to-end tests remain pending.
 
 ## 9. Deployment strategy
 
@@ -173,4 +200,4 @@ Deployment is planned and is not currently operational. The target test architec
 
 ## 10. Current project status
 
-Repository preparation, all seven backend projects, local MongoDB setup, and the backend API technical foundation are complete. No business API endpoints, authentication, business persistence schema or migrations are implemented. MongoDB Atlas setup, frontend scaffolding, CI and deployment remain pending.
+Repository preparation, all seven backend projects, local MongoDB setup, backend API and migration foundations, Angular frontend foundation, and a GitHub Actions CI workflow are complete. CI has been defined but has not yet run on GitHub. The Angular private planning shell is development-only; the production build excludes its routes and components. No business API endpoints, authentication, or MVP workflows are implemented. MongoDB Atlas setup, Playwright end-to-end tests and deployment remain pending.

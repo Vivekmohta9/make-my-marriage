@@ -1,0 +1,78 @@
+<mat-sidenav-container class="planner-container">
+  <mat-sidenav
+    id="mobile-navigation"
+    class="planner-sidebar"
+    [class.collapsed]="!isMobile() && !sidebarExpanded()"
+    [mode]="isMobile() ? 'over' : 'side'"
+    [opened]="isMobile() ? mobileDrawerOpen() : true"
+    [disableClose]="!isMobile()"
+    [attr.aria-label]="isMobile() ? 'Main navigation drawer' : 'Main navigation'"
+    (closedStart)="closeMobileDrawer()"
+  >
+    <div class="sidebar-brand compact-brand">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      @if (isMobile() || sidebarExpanded()) { <span>Make My Marriage</span> }
+    </div>
+    <nav aria-label="Wedding planning navigation">
+      <p class="nav-section">Planning</p>
+      @for (item of primaryItems; track item.path) {
+        <a mat-button class="nav-link" [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" [matTooltip]="!isMobile() && !sidebarExpanded() ? item.label : ''" matTooltipPosition="right" (click)="closeMobileDrawer()">
+          <app-icon [name]="item.icon" /><span class="nav-label">{{ item.label }}</span>
+        </a>
+      }
+      <p class="nav-section">Management</p>
+      @for (item of managementItems; track item.path) {
+        <a mat-button class="nav-link" [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" [matTooltip]="!isMobile() && !sidebarExpanded() ? item.label : ''" matTooltipPosition="right" (click)="closeMobileDrawer()">
+          <app-icon [name]="item.icon" /><span class="nav-label">{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+    <div class="sidebar-footer">
+      <a mat-button class="nav-link" routerLink="/settings/appearance" routerLinkActive="active" [matTooltip]="!isMobile() && !sidebarExpanded() ? 'Settings' : ''" matTooltipPosition="right" (click)="closeMobileDrawer()">
+        <app-icon name="settings" /><span class="nav-label">Settings</span>
+      </a>
+      @if (isMobile()) { <p class="preview-label">Development preview. Authentication is not connected.</p> }
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <header class="topbar">
+      <div class="brand-row">
+        @if (isMobile()) {
+          <button mat-icon-button aria-label="Open navigation" (click)="openMobileDrawer()"><app-icon name="menu" /></button>
+        } @else {
+          <button mat-icon-button class="sidebar-toggle" [attr.aria-label]="sidebarExpanded() ? 'Collapse sidebar' : 'Expand sidebar'" (click)="toggleSidebar()"><app-icon name="menu" /></button>
+        }
+        <a class="brand" routerLink="/dashboard" aria-label="Make My Marriage dashboard"><span class="brand-mark" aria-hidden="true">m</span><span>Make My Marriage</span></a>
+      </div>
+      <nav class="top-navigation" aria-label="Quick navigation">
+        @for (item of primaryItems; track item.path) {
+          <a mat-button [routerLink]="item.path" routerLinkActive="top-active" [routerLinkActiveOptions]="{exact:true}">{{ item.label }}</a>
+        }
+        <button mat-button [matMenuTriggerFor]="moreMenu">More <app-icon name="arrow" /></button>
+        <mat-menu #moreMenu="matMenu">
+          @for (item of managementItems; track item.path) { <a mat-menu-item [routerLink]="item.path">{{ item.label }}</a> }
+          <a mat-menu-item routerLink="/settings/appearance">Settings</a>
+        </mat-menu>
+      </nav>
+      <div class="top-actions">
+        <a class="theme-link" routerLink="/settings/appearance" [attr.aria-label]="'Theme preference: ' + themePreference()">
+          <app-icon [name]="themePreference() === 'dark' ? 'moon' : themePreference() === 'light' ? 'sun' : 'system'" />
+          @if (!isMobile()) { <span>{{ themePreference() | titlecase }}</span> }
+        </a>
+        <button mat-icon-button disabled aria-label="Profile menu unavailable until authentication is implemented" matTooltip="Profile options are not available in this preview"><app-icon name="profile" /></button>
+      </div>
+    </header>
+
+    <main class="main-content" id="main-content" tabindex="-1"><div class="page-container"><router-outlet /></div></main>
+
+    @if (isMobile()) {
+      <nav class="mobile-nav" aria-label="Mobile quick navigation">
+        @for (item of primaryItems.slice(0, 4); track item.path) {
+          <a [routerLink]="item.path" routerLinkActive="mobile-active" [routerLinkActiveOptions]="{exact:true}" [attr.aria-label]="item.label"><app-icon [name]="item.icon" /><span>{{ item.label }}</span></a>
+        }
+        <button type="button" [attr.aria-expanded]="mobileDrawerOpen()" aria-controls="mobile-navigation" (click)="openMobileDrawer()"><app-icon name="menu" /><span>More</span></button>
+      </nav>
+    }
+  </mat-sidenav-content>
+</mat-sidenav-container>
