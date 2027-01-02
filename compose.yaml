@@ -1,0 +1,21 @@
+name: make-my-marriage
+
+services:
+  mongodb:
+    image: mongo:8.0.40-noble
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ./docker/mongodb/replica-set-healthcheck.js:/usr/local/bin/replica-set-healthcheck.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--host", "127.0.0.1", "--port", "27017", "--file", "/usr/local/bin/replica-set-healthcheck.js"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+volumes:
+  mongodb_data:

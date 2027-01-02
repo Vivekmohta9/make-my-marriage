@@ -89,21 +89,48 @@ The planned application follows the Modern Lavender design system and uses respo
 
 ## 8. Development environment
 
-Prerequisites for the backend foundation are Git and the .NET 10 SDK version selected by `global.json`. Frontend work will also require a Node.js version compatible with Angular 22, its selected package manager, and a supported browser. Docker and MongoDB are not configured; MongoDB replica-set access will be needed for later database integration tests.
+Prerequisites for backend development are Git, the .NET 10 SDK selected by `global.json`, and Docker Desktop running Linux containers through WSL2. Frontend work also requires a Node.js version compatible with Angular 22, its selected package manager, and a supported browser.
 
-### MongoDB configuration
+### Local MongoDB replica set
 
-The API reads `MongoDB:ConnectionString` and `MongoDB:DatabaseName`. The checked-in `appsettings.json` contains an empty connection string and the non-sensitive database name `make_my_marriage`. Configuration can be overridden with `MongoDB__ConnectionString` and `MongoDB__DatabaseName` environment variables. The API project already contains a `UserSecretsId`; do not run `dotnet user-secrets init` again. Store a local connection string outside Git:
+The root `compose.yaml` starts a pinned MongoDB 8.0 single-node replica set for local development. It binds only to `127.0.0.1:27018`, uses replica set `rs0`, and persists data in the project-scoped `make-my-marriage_mongodb_data` volume. The health check initializes the replica set once when needed and reports healthy only after its member becomes PRIMARY.
+
+Named-volume persistence was verified across an actual `docker compose restart mongodb`: a synthetic document was read back unchanged using a new .NET MongoClient after the service returned healthy and `rs0` was PRIMARY. The uniquely named temporary database was then dropped; no named volume was deleted.
 
 ```powershell
-dotnet user-secrets set "MongoDB:ConnectionString" "<your-local-or-Atlas-connection-string>" --project backend/src/MakeMyMarriage.Api/MakeMyMarriage.Api.csproj
+docker compose config
+docker compose up -d
+docker compose ps
 ```
 
-MongoDB configuration is required before the API can start. The checked-in empty connection string must be overridden through User Secrets or `MongoDB__ConnectionString`; the API fails startup when required configuration is missing or invalid. Do not put credentials in `appsettings.json`, Angular configuration, source files or shared command history. Validation parses configuration only and does not establish a live database connection. Live MongoDB connectivity has not been verified.
+Wait for the `mongodb` service to show `healthy`. To inspect its startup and replica-set initialization:
+
+```powershell
+docker compose logs mongodb
+docker compose exec mongodb mongosh --quiet --file /usr/local/bin/replica-set-healthcheck.js
+```
+
+The API runs on the Windows host. Its local connection string uses the published loopback port and `directConnection=true` to avoid following the replica set’s Docker-internal `mongodb:27017` address:
+
+```text
+mongodb://127.0.0.1:27018/?replicaSet=rs0&directConnection=true
+```
+
+The approved development database name is `makemymarriage_dev`. The API requires a connection string before startup. Its project already contains a `UserSecretsId`; do not run `dotnet user-secrets init` again. Set the local value with:
+
+```powershell
+dotnet user-secrets set "MongoDB:ConnectionString" "mongodb://127.0.0.1:27018/?replicaSet=rs0&directConnection=true" --project backend/src/MakeMyMarriage.Api/MakeMyMarriage.Api.csproj
+```
+
+The local container has authentication disabled and synthetic development data only. Any process on this computer can access the database through the loopback port. Do not use this configuration for production or shared environments. Do not store real credentials in `appsettings.json`, Angular configuration, source files, or shared command history.
+
+To stop MongoDB while preserving its named-volume data, use `docker compose stop` or `docker compose down`. **`docker compose down -v` deletes the persistent database volume and its data.**
+
+For a port conflict, inspect the listener with `Get-NetTCPConnection -State Listen -LocalPort 27018` and check published ports with `docker ps`; do not stop another project’s container to make room. If a client reports replica-set discovery errors, confirm the local URI includes `directConnection=true`. Atlas uses a credentialed `mongodb+srv://` URI and must not use `directConnection=true`; configure Atlas separately through secured environment or User Secrets values. This Compose setup does not configure Atlas.
 
 ### Backend validation
 
-Run these commands from the repository root:
+Run normal tests from the repository root; they do not require Docker. The configuration/DI tests pass, and opt-in live MongoDB tests are reported as skipped unless explicitly enabled:
 
 ```powershell
 dotnet restore backend/MakeMyMarriage.slnx
@@ -111,7 +138,16 @@ dotnet build backend/MakeMyMarriage.slnx --no-restore
 dotnet test backend/MakeMyMarriage.slnx --no-build
 ```
 
-The current test suite includes MongoDB configuration and dependency-injection checks and does not require a MongoDB server. Docker-based local replica-set setup and MongoDB Atlas configuration remain pending. Angular and Playwright commands remain pending until their projects are scaffolded.
+After starting the local replica set, live tests can be enabled with dedicated test-only environment variables. They reject non-local endpoints and use a unique `makemymarriage_live_test_` database per test; they never read the API’s normal connection string or target the application database.
+
+```powershell
+$env:MMM_LIVE_MONGODB_ENABLED = "true"
+$env:MMM_LIVE_MONGODB_CONNECTION_STRING = "mongodb://127.0.0.1:27018/?replicaSet=rs0&directConnection=true"
+dotnet test backend/MakeMyMarriage.slnx --no-build --filter "FullyQualifiedName~LiveMongoDbIntegrationTests"
+Remove-Item Env:MMM_LIVE_MONGODB_ENABLED, Env:MMM_LIVE_MONGODB_CONNECTION_STRING
+```
+
+Docker-based local testing and MongoDB Atlas are separate environments. Live connectivity is verified only when the opt-in test results succeed. Angular and Playwright commands remain pending until their projects are scaffolded.
 
 ## 9. Deployment strategy
 
@@ -119,4 +155,4 @@ Deployment is planned and is not currently operational. The target test architec
 
 ## 10. Current project status
 
-Repository preparation and all seven backend projects are complete. The backend now has its MongoDB configuration and dependency-injection foundation, with automated configuration tests. Application features, live MongoDB setup/connectivity, frontend scaffolding, CI and deployment remain pending.
+Repository preparation, all seven backend projects, and the local MongoDB Compose foundation are complete. Application features, MongoDB Atlas setup, frontend scaffolding, CI and deployment remain pending.

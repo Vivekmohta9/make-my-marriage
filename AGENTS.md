@@ -113,12 +113,15 @@ Do not introduce microservices, Kubernetes, extra databases, Redis, message brok
 
 ## 14. Build and validation commands
 
-All seven backend projects are scaffolded in `backend/MakeMyMarriage.slnx`, targeting .NET 10. The SDK baseline is pinned in the root `global.json`. Infrastructure provides typed MongoDB configuration and DI registration; startup validates configuration syntax and required values without opening a database connection. The following commands have been executed from the repository root and succeeded:
+All seven backend projects target .NET 10 in `backend/MakeMyMarriage.slnx`; the SDK baseline is pinned in the root `global.json`. Infrastructure provides typed MongoDB configuration and DI registration; startup validates configuration syntax and required values without opening a database connection. Local MongoDB uses the root Compose file and a single-node `rs0` replica set, bound to loopback port `27018`. The following commands have been executed from the repository root and succeeded:
 
 ```powershell
+docker compose config
+docker compose up -d
+docker compose ps
 dotnet restore backend/MakeMyMarriage.slnx
 dotnet build backend/MakeMyMarriage.slnx --no-restore
 dotnet test backend/MakeMyMarriage.slnx --no-build
 ```
 
-The MongoDB configuration/DI suite has 21 passing test cases. Domain and Application test projects currently have no test cases. These checks do not verify live MongoDB connectivity. Angular and Playwright commands remain pending until the frontend and end-to-end test projects are scaffolded. Report test discovery and execution accurately, and do not claim tests passed when none were executed.
+The default solution test run passed 21 tests and skipped 4 opt-in live MongoDB tests. With the local replica set running and the documented `MMM_LIVE_MONGODB_ENABLED` and `MMM_LIVE_MONGODB_CONNECTION_STRING` values set for the command process, all 4 live tests passed, covering driver connectivity, primary status, CRUD, and transaction commit/abort. These live tests use a uniquely named disposable database and drop only that database. Named-volume persistence was also verified across an actual `docker compose restart mongodb` by reading back a synthetic document with a new .NET MongoClient; the exact temporary database was dropped afterward. Domain and Application test projects currently have no test cases. Angular and Playwright commands remain pending until the frontend and end-to-end test projects are scaffolded. Report test discovery and execution accurately, and do not claim tests passed when none were executed.
